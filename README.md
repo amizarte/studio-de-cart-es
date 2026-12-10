@@ -1,14 +1,31 @@
 # Studio de cartões
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+App web para criar cartões de visita digitais com frente e verso, baseado no editor original `Studiodecartoes.html`.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## Stack
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+- React + Vite + TypeScript
+- Supabase Auth e Postgres com RLS
+- GitHub para versionamento e publicação escolhida pelo proprietário
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+## Rodar localmente
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
+
+Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em `.env.local`. Depois execute `supabase/migrations/202612100001_create_card_projects.sql` no SQL Editor do Supabase. O passo a passo está em `SUPABASE_SETUP.md`.
+
+## O que já está pronto
+
+- Login e criação de conta por email e senha.
+- Projetos separados por usuário.
+- Criar, abrir, renomear, salvar e excluir projetos.
+- Editor visual original preservado em `client/public/studio-editor.html`.
+- Frente e verso, itens arrastáveis, textos, imagens, links, temas, acabamentos, desfazer/refazer e exportação.
+- Segurança por políticas RLS no banco.
+- Layout adaptado para desktop e celular.
+
+As imagens são compactadas pelo editor e ficam dentro do JSON do projeto. O Supabase Storage pode ser adicionado depois se o volume de imagens exigir isso.

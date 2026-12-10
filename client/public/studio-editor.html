@@ -866,6 +866,15 @@ window.addEventListener("message", (event) => {
     } catch (error) { console.warn("Não foi possível carregar o projeto", error); }
   }
 });
+if (new URLSearchParams(location.search).get("public") === "1") {
+  final = true;
+  sel = -1;
+  document.body.classList.add("final", "public-view");
+  const style = document.createElement("style");
+  style.textContent = ".public-view{padding:0!important;gap:0!important}.public-view .nome,.public-view #xbtn,.public-view #roda,.public-view .ctl,.public-view .status,.public-view .hint,.public-view .ed,.public-view .win,.public-view #tip{display:none!important}.public-view .cw{width:100%;height:100vh;justify-content:center}.public-view .scene{width:min(92vw,520px);margin:0}.public-view .face{box-shadow:0 24px 60px -24px rgba(0,0,0,.55)}";
+  document.head.appendChild(style);
+  render();
+}
 window.parent.postMessage({ type: "studioReady" }, "*");
 </script>
 </body>

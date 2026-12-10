@@ -10,6 +10,8 @@ export type CardProject = {
   id: string;
   name: string;
   data: Record<string, unknown>;
+  public_slug: string | null;
+  is_public: boolean;
   updated_at: string;
   created_at: string;
 };

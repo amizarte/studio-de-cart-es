@@ -55,3 +55,16 @@ button:disabled { cursor: wait; opacity: .65; }
 .editor-frame { flex: 1; min-height: 0; padding: 20px; }
 .editor-frame iframe { display: block; width: 100%; height: calc(100vh - 116px); min-height: 680px; border: 1px solid #ded5ca; border-radius: 18px; background: #fff; box-shadow: 0 16px 40px rgba(64,45,30,.08); }
 @media (max-width: 760px) { .app-shell { display: block; } .sidebar { width: 100%; height: auto; min-height: 0; border-right: 0; border-bottom: 1px solid #e3d9ce; padding: 12px; gap: 12px; } .sidebar-brand { padding: 0 4px; } .new-button { position: absolute; top: 12px; right: 12px; padding: 9px 11px; font-size: 12px; } .project-heading { margin-top: 2px; } .project-list { display: flex; overflow-x: auto; padding-bottom: 2px; } .project-row { min-width: 170px; background: #f0e8df; } .account { display: none; } .topbar { padding: 12px 14px; } .title-line input { width: 43vw; font-size: 17px; } .title-line span { display: none; } .save-button { padding: 9px 11px; font-size: 12px; } .editor-frame { padding: 10px; } .editor-frame iframe { height: calc(100vh - 205px); min-height: 640px; border-radius: 14px; } }
+
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.share-button, .unpublish-button { display: inline-flex; align-items: center; gap: 7px; padding: 10px 13px; border: 1px solid #cdbba8; border-radius: 12px; background: #efe5d9; color: #5e4939; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.share-button:hover { background: #e5d5c5; }
+.unpublish-button { border-color: transparent; background: transparent; color: #a16b62; }
+.public-page { min-height: 100vh; background: #f4f0e9; }
+.public-header { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; color: #4b4038; background: rgba(249,246,241,.82); backdrop-filter: blur(12px); }
+.public-header a { display: inline-flex; align-items: center; gap: 6px; color: #8f6c50; font-size: 12px; font-weight: 700; text-decoration: none; }
+.public-page iframe { display: block; width: 100%; height: 100vh; min-height: 560px; border: 0; }
+.public-loading, .public-error { min-height: 100vh; display: grid; place-content: center; gap: 10px; padding: 24px; text-align: center; color: #6b5d51; }
+.public-error h1 { margin: 0; color: #332a24; font-family: Georgia, serif; }
+.public-error a { color: #8f6c50; font-weight: 700; }
+@media (max-width: 760px) { .top-actions { gap: 5px; } .top-actions .save-button, .top-actions .share-button, .top-actions .unpublish-button { padding: 8px 9px; font-size: 11px; } .top-actions .save-button svg, .top-actions .share-button svg { width: 14px; } .top-actions .unpublish-button { display: none; } }

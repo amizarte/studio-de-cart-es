@@ -26,6 +26,7 @@ Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em `.env.local`. Depois 
 - Editor visual original preservado em `client/public/studio-editor.html`.
 - Frente e verso, itens arrastáveis, textos, imagens, links, temas, acabamentos, desfazer/refazer e exportação.
 - Segurança por políticas RLS no banco.
+- Publicação de um cartão por link público individual, sem exigir login para quem acessa.
 - Layout adaptado para desktop e celular.
 
 As imagens são compactadas pelo editor e ficam dentro do JSON do projeto. O Supabase Storage pode ser adicionado depois se o volume de imagens exigir isso.

@@ -4,7 +4,7 @@ import path from "node:path";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: process.env.GITHUB_ACTIONS ? "/studio-de-cartoes/" : "/",
+  base: process.env.GITHUB_ACTIONS ? "/studio-de-cart-es/" : "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
